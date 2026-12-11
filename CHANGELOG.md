@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/use-lock/client-laravel/compare/0.3.0...0.4.0) (2026-12-11)
+
+
+### Features
+
+* add the lock bearer guard for APIs ([#6](https://github.com/use-lock/client-laravel/issues/6)) ([8138662](https://github.com/use-lock/client-laravel/commit/81386623ec58df726adef778dd1e0da33e98ec5f))
+
 ## [0.3.0](https://github.com/use-lock/client-laravel/compare/0.2.0...0.3.0) (2026-09-25)
 
 
