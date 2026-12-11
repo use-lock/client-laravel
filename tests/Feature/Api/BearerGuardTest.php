@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -26,6 +27,7 @@ beforeEach(function (): void {
 
     foreach (['api', 'api-users', 'api-resource'] as $guard) {
         Route::get("/{$guard}/me", function (Request $request): JsonResponse {
+            /** @var Authenticatable|null $user Larastan would read the users provider's model. */
             $user = $request->user();
 
             return response()->json([
@@ -123,6 +125,7 @@ it('throws when the JWKS cannot be fetched', function (): void {
     Http::fake(['https://down.example.com/*' => Http::response('', 503)]);
 
     $guard = Auth::guard('api');
+    assert($guard instanceof LockTokenGuard);
     $guard->setRequest(Request::create('/', server: ['HTTP_AUTHORIZATION' => 'Bearer '.$token]));
 
     expect(fn () => $guard->user())->toThrow(ProviderException::class);
