@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Lock\Client\Auth\OidcException;
 use Lock\Client\Realm;
+use Lock\Laravel\Api\ApiServiceProvider;
 use Lock\Laravel\Authentication\AuthenticationServiceProvider;
 use Lock\Laravel\Sessions\SessionsServiceProvider;
 use Psr\Http\Message\RequestInterface;
@@ -24,6 +25,7 @@ class OidcClientServiceProvider extends ServiceProvider
      * @var list<class-string<ServiceProvider>>
      */
     private const array DOMAIN_PROVIDERS = [
+        ApiServiceProvider::class,
         AuthenticationServiceProvider::class,
         SessionsServiceProvider::class,
     ];
