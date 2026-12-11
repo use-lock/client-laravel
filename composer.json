@@ -28,7 +28,7 @@
         "illuminate/routing": "^13.0",
         "illuminate/session": "^13.0",
         "illuminate/support": "^13.0",
-        "use-lock/client-php": "dev-claude/access-token-validation as 0.4.0"
+        "use-lock/client-php": "^0.4"
     },
     "require-dev": {
         "larastan/larastan": "^3.0",
@@ -101,12 +101,6 @@
             "php-http/discovery": true
         }
     },
-    "repositories": [
-        {
-            "type": "vcs",
-            "url": "https://github.com/use-lock/client-php"
-        }
-    ],
     "minimum-stability": "stable",
     "prefer-stable": true
 }
