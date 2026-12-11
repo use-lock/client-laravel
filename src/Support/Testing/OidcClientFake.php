@@ -170,6 +170,23 @@ class OidcClientFake
     }
 
     /**
+     * An access token for the `lock` guard: aimed at the issuer, for the
+     * fake subject and client, with the openid scope unless $claims say otherwise.
+     *
+     * @param  array<string, mixed>  $claims  e.g. `scopes`, `aud`, `tenant`, `tenant_roles`.
+     */
+    public function accessToken(array $claims = []): string
+    {
+        $signer = $this->rogueProvider ?? $this->provider;
+
+        return $signer->accessToken([
+            'sub' => $this->subject,
+            'client_id' => $this->clientId,
+            ...$claims,
+        ], $this->kid, $this->issuer);
+    }
+
+    /**
      * @return array<string, mixed>
      */
     private function defaultIdTokenClaims(): array

@@ -53,4 +53,20 @@ return [
         'middleware_group' => 'web',
         'retention_minutes' => (int) env('OIDC_BACKCHANNEL_LOGOUT_RETENTION', (int) env('SESSION_LIFETIME', 120)),
     ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | API bearer guard
+    |--------------------------------------------------------------------------
+    |
+    | Guards with `'driver' => 'lock'` authenticate requests by a Lock access
+    | token. `audience` is the resource your API was registered as (RFC 8707);
+    | tokens must be aimed at it. Unset, tokens must be aimed at the issuer.
+    | A guard's own `audience` key overrides this one.
+    |
+    */
+
+    'api' => [
+        'audience' => env('OIDC_API_AUDIENCE'),
+    ],
 ];
