@@ -94,7 +94,7 @@ class LockApi
             ...$claims,
         ]);
 
-        if ($user !== null && method_exists($user, 'withLockToken')) {
+        if ($user instanceof Authenticatable && method_exists($user, 'withLockToken')) {
             $user->withLockToken($token);
         }
 

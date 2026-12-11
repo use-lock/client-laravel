@@ -128,7 +128,7 @@ it('throws when the JWKS cannot be fetched', function (): void {
     assert($guard instanceof LockTokenGuard);
     $guard->setRequest(Request::create('/', server: ['HTTP_AUTHORIZATION' => 'Bearer '.$token]));
 
-    expect(fn () => $guard->user())->toThrow(ProviderException::class);
+    expect(fn (): ?Authenticatable => $guard->user())->toThrow(ProviderException::class);
 });
 
 it('validates credentials without logging in', function (): void {

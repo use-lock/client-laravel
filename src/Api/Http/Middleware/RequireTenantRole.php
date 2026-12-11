@@ -6,6 +6,7 @@ namespace Lock\Laravel\Api\Http\Middleware;
 use Closure;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\Request;
+use Lock\Client\Auth\Tenant;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
@@ -23,7 +24,7 @@ class RequireTenantRole
     {
         $token = $this->accessToken($request);
 
-        if ($token->tenant === null || array_intersect($roles, $token->tenantRoles) === []) {
+        if (! $token->tenant instanceof Tenant || array_intersect($roles, $token->tenantRoles) === []) {
             throw new AuthorizationException('The access token lacks a required tenant role.');
         }
 
